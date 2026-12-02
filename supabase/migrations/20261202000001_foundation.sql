@@ -508,4 +508,4 @@ revoke update on public.profiles from authenticated;
 grant update (full_name, avatar_url) on public.profiles to authenticated;
 revoke update on public.organisation_memberships from authenticated;
 grant update (role, status) on public.organisation_memberships to authenticated;
-revoke execute on all functions in schema public from anon;
+revoke execute on all functions in schema public from public, anon;
