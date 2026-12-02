@@ -18,9 +18,10 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - name: Database permission tests (Gate A)
+        # GitHub's Ubuntu runners ship PostgreSQL; the script picks the newest installed version.
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-16 >/dev/null
-          PGBIN=/usr/lib/postgresql/16/bin ./scripts/db-test.sh
+          ls -d /usr/lib/postgresql/*/bin
+          ./scripts/db-test.sh
       - name: Build
         run: pnpm build
         env:
