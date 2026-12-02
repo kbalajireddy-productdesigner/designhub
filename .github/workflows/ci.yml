@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Database permission tests (Gate A)
+        # GitHub's Ubuntu runners ship PostgreSQL; the script picks the newest installed version.
+        run: |
+          ls -d /usr/lib/postgresql/*/bin
+          ./scripts/db-test.sh
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key-not-real
+      - name: No server secrets in client bundles
+        run: |
+          if grep -rEl "service_role|SUPABASE_SERVICE_ROLE|sk-ant-|ANTHROPIC_API_KEY" .next/static; then
+            echo "Server secret reference found in client bundle"; exit 1; fi
