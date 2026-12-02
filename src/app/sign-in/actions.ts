@@ -31,6 +31,7 @@ export async function sendMagicLink(_: SignInState, form: FormData): Promise<Sig
 }
 
 export async function signInWithGoogle(form: FormData) {
+  if (process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED !== "true") redirect("/sign-in?error=google");
   const supabase = await createClient();
   const next = safeNext(form.get("next"));
   const { data, error } = await supabase.auth.signInWithOAuth({

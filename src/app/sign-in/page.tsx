@@ -11,7 +11,8 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       <Card className="w-full max-w-sm p-6">
         <h1 className="text-xl font-semibold">Sign in to DesignHub</h1>
         <p className="mt-1 mb-6 text-text-muted">Use the email your workspace invited.</p>
-        <SignInForm next={next?.startsWith("/") ? next : "/"} oauthError={!!error} />
+        <SignInForm next={next?.startsWith("/") ? next : "/"} oauthError={!!error}
+          googleEnabled={process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true"} />
       </Card>
     </main>
   );
